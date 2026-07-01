@@ -78,66 +78,80 @@ services:
   # =====================
   # WORKER SITE
   # =====================
-  worker_high:
-    build:
-      context: ../backend
-      dockerfile: docker/php/Dockerfile
-    container_name: laravel_worker_high
-    working_dir: /var/www
-    volumes:
-      - ../backend:/var/www
-    command: php artisan queue:work redis --queue=high --sleep=3 --tries=3 --timeout=90
-    depends_on:
-      - db
-      - redis
-    restart: unless-stopped
+#  worker_high:
+#    build:
+#      context: ../backend
+#      dockerfile: docker/php/Dockerfile
+#    container_name: laravel_worker_high
+#    working_dir: /var/www
+#    volumes:
+#      - ../backend:/var/www
+#    command: php artisan queue:work redis --queue=high --sleep=3 --tries=3 --timeout=90
+#    depends_on:
+#      - db
+#      - redis
+#    restart: unless-stopped
 
   # =====================
   # WORKER FILTERS
   # =====================
-  worker_filters:
-    build:
-      context: ../backend
-      dockerfile: docker/php/Dockerfile
-    container_name: laravel_worker_filters
-    working_dir: /var/www
-    volumes:
-      - ../backend:/var/www
-    command: php artisan queue:work redis --queue=filters --sleep=3 --tries=3 --timeout=300
-    depends_on:
-      - db
-      - redis
-    restart: unless-stopped
+#  worker_filters:
+#    build:
+#      context: ../backend
+#      dockerfile: docker/php/Dockerfile
+#    container_name: laravel_worker_filters
+#    working_dir: /var/www
+#    volumes:
+#      - ../backend:/var/www
+#    command: php artisan queue:work redis --queue=filters --sleep=3 --tries=3 --timeout=300
+#    depends_on:
+#      - db
+#      - redis
+#    restart: unless-stopped
 
   # =====================
   # WORKER IMPORT
   # =====================
-  worker_import:
-    build:
-      context: ../backend
-      dockerfile: docker/php/Dockerfile
-    container_name: laravel_worker_import
-    working_dir: /var/www
-    volumes:
-      - ../backend:/var/www
-    command: php artisan queue:work redis --queue=import --sleep=3 --tries=3 --timeout=1800
-    depends_on:
-      - db
-      - redis
-    restart: unless-stopped
+#  worker_import:
+#    build:
+#      context: ../backend
+#      dockerfile: docker/php/Dockerfile
+#    container_name: laravel_worker_import
+#    working_dir: /var/www
+#    volumes:
+#      - ../backend:/var/www
+#    command: php artisan queue:work redis --queue=import --sleep=3 --tries=3 --timeout=1800
+#    depends_on:
+#      - db
+#      - redis
+#    restart: unless-stopped
 
   # =====================
   # WORKER MEDIA IMPORT
   # =====================
-  worker_media:
+#  worker_media:
+#    build:
+#      context: ../backend
+#      dockerfile: docker/php/Dockerfile
+#    container_name: laravel_worker_media
+#    working_dir: /var/www
+#    volumes:
+#      - ../backend:/var/www
+#    command: php artisan queue:work redis --queue=media --sleep=3 --tries=3 --timeout=1800
+#    depends_on:
+#      - db
+#      - redis
+#    restart: unless-stopped
+
+  horizon:
     build:
       context: ../backend
       dockerfile: docker/php/Dockerfile
-    container_name: laravel_worker_media
+    container_name: laravel_horizon
     working_dir: /var/www
     volumes:
       - ../backend:/var/www
-    command: php artisan queue:work redis --queue=media --sleep=3 --tries=3 --timeout=1800
+    command: php artisan horizon
     depends_on:
       - db
       - redis
