@@ -47,7 +47,6 @@ services:
   # =====================
   db:
     image: mysql:8.0
-    container_name: laravel_db
     restart: always
     environment:
       MYSQL_DATABASE: topsilver_back
