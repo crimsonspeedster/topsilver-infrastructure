@@ -90,7 +90,7 @@ services:
     working_dir: /var/www
     volumes:
       - ../backend:/var/www
-    command: php artisan horizon
+    command: sh -c "php artisan optimize:clear && php artisan horizon"
     depends_on:
       - db
       - redis
@@ -107,7 +107,7 @@ services:
     working_dir: /var/www
     volumes:
       - ../backend:/var/www
-    command: php artisan schedule:work
+    command: sh -c "php artisan optimize:clear && php artisan schedule:work"
     depends_on:
       - db
       - redis
