@@ -39,7 +39,8 @@ services:
     container_name: certbot
     volumes:
       - ./docker/certbot/www:/var/www/certbot
-      - ./docker/certbot/conf:/etc/letsencrypt
+      - /etc/letsencrypt:/etc/letsencrypt
+#      - ./docker/certbot/conf:/etc/letsencrypt
 
   # =====================
   # MYSQL
