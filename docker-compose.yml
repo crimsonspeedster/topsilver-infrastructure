@@ -67,8 +67,8 @@ services:
   # =====================
   frontend:
     build:
-      context: .
-      dockerfile: ./docker/next_front/Dockerfile
+      context: ../frontend
+      dockerfile: ../infrastructure/docker/next_front/Dockerfile
     container_name: next_front
     ports:
       - "${FRONTEND_PORT}:3000"
