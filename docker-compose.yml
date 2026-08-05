@@ -24,7 +24,8 @@ services:
       - "${HTTPS_PORT}:443"
     volumes:
       - ../backend:/var/www
-      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+      - ./docker/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+      - ./docker/nginx/pages:/usr/share/nginx/html/pages
       - ./docker/certbot/www:/var/www/certbot
       - /etc/letsencrypt:/etc/letsencrypt:ro
 #      - ./docker/certbot/conf:/etc/letsencrypt
