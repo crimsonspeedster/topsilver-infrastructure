@@ -25,6 +25,7 @@ services:
     volumes:
       - ../backend:/var/www
       - ./docker/nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
+      - ./docker/nginx/conf.d/modes:/etc/nginx/modes
       - ./docker/nginx/pages:/usr/share/nginx/html/pages
       - ./docker/certbot/www:/var/www/certbot
       - /etc/letsencrypt:/etc/letsencrypt:ro
